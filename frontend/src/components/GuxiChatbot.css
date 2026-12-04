@@ -1,0 +1,192 @@
+/* ==========================================================================
+   GUXI CHATBOT STYLESHEET
+   GuardX Dark Charcoal & Cyan Cybersecurity Theme
+   ========================================================================== */
+
+/* --- Mascot Floating Animation --- */
+.guxi-floating {
+  animation: guxi-float 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes guxi-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.2deg);
+  }
+}
+
+/* --- Mascot Eye Blinking --- */
+.guxi-eye-left,
+.guxi-eye-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: guxi-blink 4.5s ease-in-out infinite;
+}
+
+@keyframes guxi-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+/* --- Waving Arm Animation --- */
+.guxi-waving {
+  transform-box: fill-box;
+  transform-origin: 74px 63px;
+  animation: guxi-wave 2.2s ease-in-out infinite;
+}
+
+@keyframes guxi-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-16deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+}
+
+/* --- Antenna Beacon Light Pulse --- */
+.guxi-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: guxi-beacon-pulse 2s ease-in-out infinite;
+}
+
+@keyframes guxi-beacon-pulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* --- Speech Bubble Entrance Animation --- */
+.guxi-bubble-enter {
+  animation: guxi-bubble-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes guxi-bubble-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- Chat Window Slide Up --- */
+.guxi-chat-slide-up {
+  animation: guxi-slide-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes guxi-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- Typing Indicator Dots --- */
+.guxi-typing-dot {
+  animation: guxi-dot-bounce 1.4s ease-in-out infinite;
+}
+
+.guxi-typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.guxi-typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes guxi-dot-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* --- Glowing Halo Outline around Floating Robot --- */
+.guxi-halo {
+  box-shadow: 0 0 0 2px rgba(21, 188, 223, 0.65),
+              0 0 22px rgba(21, 188, 223, 0.45),
+              0 8px 24px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.guxi-halo:hover {
+  box-shadow: 0 0 0 2.5px rgba(21, 188, 223, 0.9),
+              0 0 30px rgba(21, 188, 223, 0.65),
+              0 10px 28px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Welcome Bubble Outer Glow --- */
+.guxi-bubble-glow {
+  box-shadow: 0 0 20px rgba(23, 103, 120, 0.35),
+              0 14px 35px -8px rgba(0, 0, 0, 0.65);
+}
+
+/* --- Chat Window Outer Cyan Glow --- */
+.guxi-window-glow {
+  box-shadow: 0 0 30px rgba(23, 103, 120, 0.4),
+              0 25px 65px -12px rgba(0, 0, 0, 0.85),
+              0 0 0 1px #176778;
+}
+
+/* --- Slim Cyan Messages Scrollbar --- */
+.guxi-messages-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #176778 transparent;
+}
+
+.guxi-messages-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.guxi-messages-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.guxi-messages-scroll::-webkit-scrollbar-thumb {
+  background-color: #176778;
+  border-radius: 9999px;
+}
+.guxi-messages-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #15BCDF;
+}
+
+/* --- Reduced Motion Accessibility Preference --- */
+@media (prefers-reduced-motion: reduce) {
+  .guxi-floating,
+  .guxi-eye-left,
+  .guxi-eye-right,
+  .guxi-waving,
+  .guxi-beacon,
+  .guxi-bubble-enter,
+  .guxi-chat-slide-up,
+  .guxi-typing-dot {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
